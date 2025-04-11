@@ -1,5 +1,5 @@
 #This file contains the functions to read and write files.
-import json
+import json, os
 
 def deserializeJsonFromFile(file_name: str):
     """
@@ -27,7 +27,7 @@ def insertTextAtBeginningOfFile(file_name: str, text_to_insert: str):
         file_name (str) - The name of the file to write to.\n
         text_to_insert (str) - The text to write to the file.\n
     """
-    original_contents = readFile(file_name)
+    original_contents = readFile(file_name) if os.path.exists(file_name) else ''
 
     new_contents = text_to_insert + "\n" + original_contents
     writeToFile(file_name, new_contents)

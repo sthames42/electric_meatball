@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 from openai import OpenAI
 from datetime import datetime
 from FileUtils import deserializeJsonFromFile, insertTextAtBeginningOfFile, readFile
